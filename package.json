@@ -1,0 +1,16 @@
+{
+  "name": "nexora",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix apps/nexora-api install && npm --prefix packages/nexora.js install --legacy-peer-deps",
+    "build:packages": "npm --prefix apps/nexora-api run build:packages",
+    "build:api": "npm --prefix apps/nexora-api run build",
+    "build:sdk": "npm --prefix packages/nexora.js run build",
+    "dev:api": "npm --prefix apps/nexora-api run start:dev",
+    "dev:web": "npm --prefix apps/nexora-frontend run dev",
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}
